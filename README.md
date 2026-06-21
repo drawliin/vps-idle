@@ -45,6 +45,11 @@ python schedule.py --dry-run
 
 `config.toml` is the only file you normally edit.
 
+Behavior rule:
+
+- CPU/RAM fill runs only when current CPU or RAM usage is below `under_percent`.
+- Network fill ignores `under_percent`; when enabled, it runs every script run.
+
 ```toml
 interval = 1.0
 net_capacity_mbps = 4000.0
