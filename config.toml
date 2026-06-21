@@ -1,0 +1,28 @@
+# Seconds used to sample CPU/network before printing usage.
+interval = 1.0
+
+# Link capacity used only for displaying network percent.
+# 4 Gbps = 4000 Mbps, so 10% is 400 Mbps.
+net_capacity_mbps = 4000.0
+
+[fill]
+# CPU/RAM filler. CPU and RAM only fill when current usage is under_percent.
+enabled = true
+under_percent = 20.0
+target_percent = 50.0
+
+# Fillers run for this long, then the script releases resources and exits.
+duration_seconds = 300.0
+
+[network_fill]
+# Network fill runs whenever enabled; it does not use under_percent.
+enabled = true
+method = "speedtest-cli"
+
+# start.py resolves this command after installing requirements if needed.
+command = "speedtest-cli"
+
+[schedule]
+# Standard 5-field cron: minute hour day month weekday.
+# This example runs every Sunday at midnight.
+cron = "0 0 * * 0"
